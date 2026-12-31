@@ -8,18 +8,8 @@ const STATUS={correct:["✔","Correct"],partial:["◐","Partly correct"],wrong:[
 const RUBRIC=[["Understands what the situation is about",2],["Names the right civics concept",2],["Links the concept to facts in the situation",3],["Suggests a sensible action or conclusion",2],["Gives a clear reason",1]];
 
 /* lesson -> scenario tag, plus a short “where would you use this?” line */
-const TOPIC_TAGS={"c1-1":"civics-def","c1-2":"history","c1-3":"significance","c1-4":"key-concepts",
- "c2-1":"classification","c2-2":"cit-defs","c2-3":"classification","c2-4":"types","c2-5":"rights-resp","c2-6":"rights-resp","c2-7":"principles",
- "c3-1":"eng-terms","c3-2":"eng-defs","c3-3":"eng-terms","c3-4":"eng-importance","c3-5":"ways","c3-6":"challenges",
- "c4-1":"democracy","c4-2":"dem-defs","c4-3":"dem-types","c4-4":"dem-citizen","c4-5":"dem-citizen",
- "c5-1":"modern-1","c5-2":"modern-1","c5-3":"modern-2","c5-4":"modern-citizenship"};
-const WHERE={
- "c2-4":"Describing someone's behaviour in an answer: is this person active, passive, digital, global...?",
- "c2-5":"Any question about a protest, an election or a court case.",
- "c3-6":"Explaining why people in your area do not take part, and what to do about it.",
- "c4-3":"Naming the type of democracy in a country or a situation.",
- "c4-4":"Writing the long essay on democracy and citizenship.",
- "c5-3":"Linking a news story about technology or AI to the foundations of modern society."};
+const TOPIC_TAGS={"c1-1": "state", "c1-2": "state-functions", "c1-3": "government", "c1-4": "gov-types", "c2-1": "pak-system", "c2-2": "executive-functions", "c2-3": "legislature", "c2-4": "judiciary", "c2-5": "local", "c3-1": "civil-society", "c3-2": "cs-components", "c3-3": "cs-democracy", "c4-1": "vote", "c4-2": "hindrances", "c4-3": "measures", "c4-4": "participation", "c5-1": "rights", "c5-2": "rights-types", "c5-3": "liberties", "c5-4": "constitution", "c5-5": "responsibility", "c6-1": "discourse", "c6-2": "discourse-challenges", "c6-3": "opinion", "c7-1": "digital", "c7-2": "platforms", "c7-3": "platforms-civic", "c8-1": "cyber", "c8-2": "measures-online", "c8-3": "cyber-significance"};
+const WHERE={"c1-1": "Any question asking what a state is: give the four elements, then one definition.", "c5-4": "Any case about arrest, speech, religion or equality: quote the article number.", "c6-2": "Long questions on problems of public debate: give each challenge with its strategy."};
 
 /* ====================== shared question engine ====================== */
 const fmtn=n=>String(Math.round(n*100)/100);
@@ -114,7 +104,7 @@ function scList(){
   scBox().innerHTML=`
    <p class="sc-lead">Read a real-life situation, spot the civics concept, choose the right answer and justify it. This is how exam questions test understanding.</p>
    <div class="card sc-filters">
-     <div><label for="scQ">Search</label><input type="text" id="scQ" placeholder="e.g. voting, protest, citizen, democracy" value="${esc(SCS.q)}"></div>
+     <div><label for="scQ">Search</label><input type="text" id="scQ" placeholder="e.g. state, vote, rights, cyber" value="${esc(SCS.q)}"></div>
      <div class="row">
        ${sel("scCh","Topic",[["all","All topics"],...CHAPTERS.map(([id,n],i)=>[String(i+1),(i+1)+". "+n])],SCS.ch)}
        ${sel("scCat","Category",[["all","All categories"],...Object.entries(SC_CATS)],SCS.cat)}
@@ -179,7 +169,7 @@ function scBodyRender(s){scMode==="guided"?scGuided(s):scExamSetup(s)}
 /* ---------- guided practice: five thinking stages, then questions ---------- */
 const STAGES=[
  ["A","Understand the problem","What is happening? Who is involved? Which facts in the situation matter?",s=>s.solution.problem],
- ["B","Identify the concept","Which civics concept, type of citizen or kind of democracy applies? Why is it relevant?",s=>s.solution.concepts],
+ ["B","Identify the concept","Which civics concept, type of citizen or idea applies? Why is it relevant?",s=>s.solution.concepts],
  ["C","Apply it","Connect the facts to the definition or features of the concept. Do not just write a definition.",s=>s.solution.apply],
  ["D","Recommend an action","What should the person or community do? What would a good result look like?",s=>s.solution.recs],
  ["E","Justify your choice","Why is this the right answer? Mention any exceptions.",s=>[s.solution.just,...s.solution.mistakes.map(m=>"Common mistake: "+m)]]];

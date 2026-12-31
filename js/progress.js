@@ -1,8 +1,8 @@
 /* Progress for scenarios and quizzes (browser localStorage only).
-   Existing topic progress ("civ-done") is untouched and still used by core.js.
-   New namespaced keys: civ_scenario_attempts_v1, civ_quiz_history_v1, civ_quiz_stats_v1 */
+   Existing topic progress ("civf-done") is untouched and still used by core.js.
+   New namespaced keys: civf_scenario_attempts_v1, civf_quiz_history_v1, civf_quiz_stats_v1 */
 const SQP={
-  K:{att:"civ_scenario_attempts_v1",hist:"civ_quiz_history_v1",code:"civ_code_solved_v1",stats:"civ_quiz_stats_v1"},
+  K:{att:"civf_scenario_attempts_v1",hist:"civf_quiz_history_v1",code:"civf_code_solved_v1",stats:"civf_quiz_stats_v1"},
   _list(k){const a=store.get(k,[]);return Array.isArray(a)?a:[]},
   /* scenario attempts */
   attempts(){return this._list(this.K.att)},

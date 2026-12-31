@@ -8,10 +8,9 @@ const fmt=n=>Math.round(n).toLocaleString("en-US");
 const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 
 /* ---------- chapter + page info ---------- */
-const CHAPTERS=[
-  ["c1","Civics: meaning and importance"],["c2","Citizenship"],["c3","Civic and community engagement"],["c4","Democracy"],["c5","Modern society and citizenship"]];
-const NAV=[["home","🏠","Home"],["learn","📚","Learn"],["scenarios","🧩","Scenarios"],["quiz","✍️","Quiz"],["revise","🃏","Revise"]];
-const PAGE_IDS=["home","scenarios","quiz","cards","sheet",...CHAPTERS.map(c=>c[0])];
+const CHAPTERS=[["c1", "State and government"], ["c2", "Government of Pakistan"], ["c3", "Civil society"], ["c4", "Right to vote and political participation"], ["c5", "Rights and responsibilities"], ["c6", "Public discourse and public opinion"], ["c7", "Digital citizenship and platforms"], ["c8", "Cyber ethics and responsible social media"]];
+const NAV=[["home","🏠","Home"],["learn","📚","Learn"],["pdf","📄","PDF"],["scenarios","🧩","Scenarios"],["quiz","✍️","Quiz"],["revise","🃏","Revise"]];
+const PAGE_IDS=["home","pdf","scenarios","quiz","cards","sheet",...CHAPTERS.map(c=>c[0])];
 const isChap=id=>/^c\d$/.test(id);
 
 /* ---------- navigation ---------- */
@@ -22,10 +21,10 @@ function buildNav(){
   $$("#chapbar .pill").forEach(b=>b.onclick=()=>go(b.dataset.go));
 }
 function go(id,topic){
-  if(id==="learn")id=store.get("civ-last","c1");
+  if(id==="learn")id=store.get("civf-last","c1");
   if(id==="revise")id="cards";
   if(!PAGE_IDS.includes(id))id="home";
-  if(isChap(id))store.set("civ-last",id);
+  if(isChap(id))store.set("civf-last",id);
   $$(".page").forEach(p=>p.classList.toggle("on",p.id===id));
   const navId=isChap(id)?"learn":(id==="cards"||id==="sheet")?"revise":id;
   $$("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.go===navId));
@@ -41,7 +40,7 @@ function go(id,topic){
 }
 
 /* ---------- topics: collapsible cards, tools hidden, mark learned ---------- */
-let done=store.get("civ-done",{});
+let done=store.get("civf-done",{});
 function setOpen(t,open){
   t.classList.toggle("open",open);
   const h=$("h3",t);if(h)h.setAttribute("aria-expanded",open?"true":"false");
@@ -76,7 +75,7 @@ function setupTopics(){
     t.appendChild(body);
     const btn=document.createElement("button");btn.className="learn-btn";
     const upd=()=>{t.classList.toggle("done",!!done[id]);btn.textContent=done[id]?"✅ Learned (tap to undo)":"✓ I have learned this"};
-    btn.onclick=()=>{done[id]=!done[id];store.set("civ-done",done);upd();progress()};
+    btn.onclick=()=>{done[id]=!done[id];store.set("civf-done",done);upd();progress()};
     body.appendChild(btn);upd();
     const toggle=()=>setOpen(t,!t.classList.contains("open"));
     h.onclick=toggle;
@@ -134,19 +133,19 @@ function buildHome(per,d,total){
   $("#covmap").innerHTML=CHAPTERS.map(([c,name],i)=>`<h4>Topic ${i+1}: ${name}</h4>`+$$(`#${c} .topic[data-id]`).map(t=>`<a href="#${c}" data-c="${c}" data-t="${t.dataset.id}"><span class="ck">${done[t.dataset.id]?"✅":"⬜"}</span>${t.dataset.title}</a>`).join("")).join("");
   $$("#covmap a").forEach(a=>a.onclick=e=>{e.preventDefault();go(a.dataset.c,a.dataset.t)});
 }
-$("#resetP").onclick=()=>{if(confirm("Reset ALL progress on this device (topics, scenarios and quizzes)?")){if(window.SQP)SQP.reset();done={};store.set("civ-done",done);$$(".topic").forEach(t=>{t.classList.remove("done");const b=$(".learn-btn",t);if(b)b.textContent="✓ I have learned this"});progress()}};
+$("#resetP").onclick=()=>{if(confirm("Reset ALL progress on this device (topics, scenarios and quizzes)?")){if(window.SQP)SQP.reset();done={};store.set("civf-done",done);$$(".topic").forEach(t=>{t.classList.remove("done");const b=$(".learn-btn",t);if(b)b.textContent="✓ I have learned this"});progress()}};
 $$("[data-go]").forEach(b=>{if(!b.closest("#tabs")&&!b.closest("#chapbar"))b.onclick=()=>go(b.dataset.go)});
 
 /* ---------- reading comfort: text size ---------- */
 const SIZES=[90,100,112,125,140];
-function applySize(){const i=Math.max(0,Math.min(SIZES.length-1,store.get("civ-size",2)));document.documentElement.style.fontSize=SIZES[i]+"%"}
-function bumpSize(d){const i=Math.max(0,Math.min(SIZES.length-1,store.get("civ-size",2)+d));store.set("civ-size",i);applySize()}
+function applySize(){const i=Math.max(0,Math.min(SIZES.length-1,store.get("civf-size",2)));document.documentElement.style.fontSize=SIZES[i]+"%"}
+function bumpSize(d){const i=Math.max(0,Math.min(SIZES.length-1,store.get("civf-size",2)+d));store.set("civf-size",i);applySize()}
 applySize();
 $("#sizeDown").onclick=()=>bumpSize(-1);$("#sizeUp").onclick=()=>bumpSize(1);
 
 /* ---------- theme + print ---------- */
-$("#themeBtn").onclick=()=>{const r=document.documentElement;const n=r.dataset.theme==="dark"?"light":"dark";r.dataset.theme=n;store.set("civ-theme",n)};
-(function(){const t=store.get("civ-theme",null)||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t})();
+$("#themeBtn").onclick=()=>{const r=document.documentElement;const n=r.dataset.theme==="dark"?"light":"dark";r.dataset.theme=n;store.set("civf-theme",n)};
+(function(){const t=store.get("civf-theme",null)||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t})();
 function printSheet(){document.body.classList.add("print-sheet");window.print();setTimeout(()=>document.body.classList.remove("print-sheet"),500)}
 
 /* ---------- generic sorter (classify game) ---------- */
